@@ -28,6 +28,7 @@ class Film extends Model
         'usia_rating',
         'sinopsis',
         'status_tayang',
+        'poster_url',
     ];
 
     /**

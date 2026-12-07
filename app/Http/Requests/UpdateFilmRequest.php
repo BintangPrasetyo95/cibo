@@ -28,6 +28,7 @@ class UpdateFilmRequest extends FormRequest
             'usia_rating' => ['required', 'string', 'in:SU,13+,17+,21+'],
             'sinopsis' => ['required', 'string'],
             'status_tayang' => ['required', 'string', 'in:segera,tayang,selesai'],
+            'poster_url' => ['nullable', 'url', 'max:500'],
         ];
     }
 

@@ -49,8 +49,7 @@ class AuthController extends Controller
         // Putar ulang sesi untuk menangkal serangan Session Fixation (Pertemuan 7 Slide 7)
         $request->session()->regenerate();
 
-        return redirect()->intended(route('film.index'))
-            ->with('sukses', 'Selamat datang kembali, ' . Auth::user()->name . '!');
+        return redirect()->intended(route('film.index'));
     }
 
     /**
@@ -97,8 +96,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('film.index')
-            ->with('sukses', 'Pendaftaran berhasil! Selamat datang di CIBO, ' . $user->name . '.');
+        return redirect()->route('film.index');
     }
 
     /**
@@ -111,7 +109,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('film.index')
-            ->with('sukses', 'Anda telah berhasil keluar dari sistem.');
+        return redirect()->route('film.index');
     }
 }

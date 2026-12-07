@@ -4,7 +4,6 @@ import AppLayout from '@/layouts/AppLayout';
 import Kartu from '@/components/Kartu';
 
 export default function Create({ judul }) {
-    // Hook useForm Secara Rinci (Pertemuan 6 Slide 16, 18)
     const { data, setData, post, processing, errors } = useForm({
         judul: '',
         genre: '',
@@ -12,6 +11,7 @@ export default function Create({ judul }) {
         usia_rating: 'SU',
         sinopsis: '',
         status_tayang: 'segera',
+        poster_url: '',
     });
 
     function kirim(e) {
@@ -19,89 +19,90 @@ export default function Create({ judul }) {
         post('/film');
     }
 
+    const inputClass = (hasError) =>
+        `w-full rounded-md px-4 py-2.5 text-sm text-[#F5F2EE] placeholder-stone-500 bg-[#14110F] transition-colors focus:outline-none focus:ring-1 ${
+            hasError ? 'ring-1 ring-rose-500/70 focus:ring-rose-500' : 'focus:ring-[#E5C185]/40'
+        }`;
+
     return (
         <AppLayout>
-            <Head title={judul || 'Tambah Film Baru'} />
+            <Head title={judul || 'Tambah Film'} />
 
             <div className="max-w-2xl mx-auto">
-                <div className="mb-4">
+                <div className="mb-6">
                     <Link
                         href="/film"
-                        className="text-xs text-slate-500 hover:text-emerald-600 font-semibold inline-flex items-center"
+                        className="inline-flex items-center px-4 py-2 rounded-md bg-[#2C2623] hover:bg-[#38302C] text-stone-200 text-xs font-medium transition-colors"
                     >
-                        &larr; Kembali ke Katalog Film
+                        Kembali
                     </Link>
                 </div>
 
                 <Kartu judul={judul || 'Tambah Film Baru'}>
-                    <form onSubmit={kirim} className="space-y-4">
-                        {/* Judul Film */}
+                    <form onSubmit={kirim} className="space-y-5">
                         <div>
-                            <label htmlFor="judul" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                                Judul Film <span className="text-rose-500">*</span>
+                            <label htmlFor="judul" className="block text-xs font-medium text-zinc-400 mb-2">
+                                Judul Film <span className="text-rose-400">*</span>
                             </label>
                             <input
                                 id="judul"
                                 type="text"
                                 value={data.judul}
                                 onChange={(e) => setData('judul', e.target.value)}
-                                className={`w-full border ${errors.judul ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+                                className={inputClass(errors.judul)}
                                 placeholder="Contoh: Pengabdi Setan 3"
                             />
-                            {/* Galat Validasi dari Server (Pertemuan 6 Slide 19) */}
                             {errors.judul && (
-                                <p className="text-rose-600 text-xs mt-1 font-medium">{errors.judul}</p>
+                                <p className="text-rose-400 text-xs mt-1.5">{errors.judul}</p>
                             )}
                         </div>
 
-                        {/* Genre & Durasi */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
-                                <label htmlFor="genre" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                                    Genre <span className="text-rose-500">*</span>
+                                <label htmlFor="genre" className="block text-xs font-medium text-zinc-400 mb-2">
+                                    Genre <span className="text-rose-400">*</span>
                                 </label>
                                 <input
                                     id="genre"
                                     type="text"
                                     value={data.genre}
                                     onChange={(e) => setData('genre', e.target.value)}
-                                    className={`w-full border ${errors.genre ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+                                    className={inputClass(errors.genre)}
                                     placeholder="Contoh: Horor, Drama"
                                 />
                                 {errors.genre && (
-                                    <p className="text-rose-600 text-xs mt-1 font-medium">{errors.genre}</p>
+                                    <p className="text-rose-400 text-xs mt-1.5">{errors.genre}</p>
                                 )}
                             </div>
 
                             <div>
-                                <label htmlFor="durasi_menit" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                                    Durasi (Menit) <span className="text-rose-500">*</span>
+                                <label htmlFor="durasi_menit" className="block text-xs font-medium text-zinc-400 mb-2">
+                                    Durasi (Menit) <span className="text-rose-400">*</span>
                                 </label>
                                 <input
                                     id="durasi_menit"
                                     type="number"
                                     value={data.durasi_menit}
                                     onChange={(e) => setData('durasi_menit', e.target.value)}
-                                    className={`w-full border ${errors.durasi_menit ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+                                    className={inputClass(errors.durasi_menit)}
                                     placeholder="120"
                                 />
                                 {errors.durasi_menit && (
-                                    <p className="text-rose-600 text-xs mt-1 font-medium">{errors.durasi_menit}</p>
+                                    <p className="text-rose-400 text-xs mt-1.5">{errors.durasi_menit}</p>
                                 )}
                             </div>
                         </div>
 
-                        {/* Rating Usia & Status Tayang */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
-                                <label htmlFor="usia_rating" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                                    Rating Usia <span className="text-rose-500">*</span>
+                                <label htmlFor="usia_rating" className="block text-xs font-medium text-zinc-400 mb-2">
+                                    Rating Usia <span className="text-rose-400">*</span>
                                 </label>
                                 <select
                                     id="usia_rating"
                                     value={data.usia_rating}
                                     onChange={(e) => setData('usia_rating', e.target.value)}
-                                    className={`w-full border ${errors.usia_rating ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+                                    className={inputClass(errors.usia_rating)}
                                 >
                                     <option value="SU">Semua Umur (SU)</option>
                                     <option value="13+">Remaja (13+)</option>
@@ -109,63 +110,78 @@ export default function Create({ judul }) {
                                     <option value="21+">Dewasa Khusus (21+)</option>
                                 </select>
                                 {errors.usia_rating && (
-                                    <p className="text-rose-600 text-xs mt-1 font-medium">{errors.usia_rating}</p>
+                                    <p className="text-rose-400 text-xs mt-1.5">{errors.usia_rating}</p>
                                 )}
                             </div>
 
                             <div>
-                                <label htmlFor="status_tayang" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                                    Status Penayangan <span className="text-rose-500">*</span>
+                                <label htmlFor="status_tayang" className="block text-xs font-medium text-zinc-400 mb-2">
+                                    Status Penayangan <span className="text-rose-400">*</span>
                                 </label>
                                 <select
                                     id="status_tayang"
                                     value={data.status_tayang}
                                     onChange={(e) => setData('status_tayang', e.target.value)}
-                                    className={`w-full border ${errors.status_tayang ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+                                    className={inputClass(errors.status_tayang)}
                                 >
                                     <option value="segera">Segera Tayang</option>
                                     <option value="tayang">Sedang Tayang</option>
-                                    <option value="selesai">Selesai</option>
+                                    <option value="selesai">Selesai Tayang</option>
                                 </select>
                                 {errors.status_tayang && (
-                                    <p className="text-rose-600 text-xs mt-1 font-medium">{errors.status_tayang}</p>
+                                    <p className="text-rose-400 text-xs mt-1.5">{errors.status_tayang}</p>
                                 )}
                             </div>
                         </div>
 
-                        {/* Sinopsis */}
                         <div>
-                            <label htmlFor="sinopsis" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                                Sinopsis Film <span className="text-rose-500">*</span>
+                            <label htmlFor="poster_url" className="block text-xs font-medium text-zinc-400 mb-2">
+                                URL Poster Film
+                            </label>
+                            <input
+                                id="poster_url"
+                                type="url"
+                                value={data.poster_url}
+                                onChange={(e) => setData('poster_url', e.target.value)}
+                                className={inputClass(errors.poster_url)}
+                                placeholder="https://contoh.com/poster.jpg"
+                            />
+                            {errors.poster_url && (
+                                <p className="text-rose-400 text-xs mt-1.5">{errors.poster_url}</p>
+                            )}
+                        </div>
+
+                        <div>
+                            <label htmlFor="sinopsis" className="block text-xs font-medium text-zinc-400 mb-2">
+                                Sinopsis <span className="text-rose-400">*</span>
                             </label>
                             <textarea
                                 id="sinopsis"
                                 rows="4"
                                 value={data.sinopsis}
                                 onChange={(e) => setData('sinopsis', e.target.value)}
-                                className={`w-full border ${errors.sinopsis ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500`}
-                                placeholder="Tuliskan ringkasan alur cerita film..."
+                                className={`${inputClass(errors.sinopsis)} resize-none`}
+                                placeholder="Tuliskan ringkasan cerita film..."
                             />
                             {errors.sinopsis && (
-                                <p className="text-rose-600 text-xs mt-1 font-medium">{errors.sinopsis}</p>
+                                <p className="text-rose-400 text-xs mt-1.5">{errors.sinopsis}</p>
                             )}
                         </div>
 
-                        {/* Tombol Sibuk & Penanganan Pengiriman Ganda (Pertemuan 6 Slide 24) */}
-                        <div className="pt-4 border-t border-slate-100 flex justify-end space-x-3">
+                        <div className="pt-4 flex items-center justify-end gap-3">
                             <Link
                                 href="/film"
-                                className="px-4 py-2 border border-slate-300 text-slate-600 rounded-lg text-sm font-semibold hover:bg-slate-50 transition"
+                                className="px-4 py-2.5 rounded-md bg-[#2C2623] hover:bg-[#38302C] text-xs font-medium text-stone-200 transition-colors"
                             >
                                 Batal
                             </Link>
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className={`px-5 py-2 rounded-lg text-sm font-semibold text-white shadow-sm transition ${
+                                className={`px-5 py-2.5 rounded-md text-xs font-semibold tracking-wide transition-colors cursor-pointer ${
                                     processing
-                                        ? 'bg-slate-400 cursor-not-allowed'
-                                        : 'bg-emerald-600 hover:bg-emerald-700'
+                                        ? 'bg-stone-800 text-stone-500 cursor-not-allowed'
+                                        : 'bg-[#E5C185] hover:bg-[#edd09e] text-[#221E1B]'
                                 }`}
                             >
                                 {processing ? 'Menyimpan…' : 'Simpan Film'}

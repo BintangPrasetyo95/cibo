@@ -24,6 +24,7 @@ class FilmSeeder extends Seeder
                 'usia_rating' => '17+',
                 'sinopsis' => 'Keluarga Rini harus menghadapi misteri konspirasi kultus kuno yang berakar di bawah rusun tempat mereka tinggal.',
                 'status_tayang' => 'tayang',
+                'poster_url' => 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80',
             ],
             [
                 'judul' => 'Petualangan Sherina 3',
@@ -32,6 +33,7 @@ class FilmSeeder extends Seeder
                 'usia_rating' => 'SU',
                 'sinopsis' => 'Sherina dan Sadam memimpin ekspedisi konservasi orangutan di belantara Kalimantan.',
                 'status_tayang' => 'tayang',
+                'poster_url' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
             ],
             [
                 'judul' => 'The Architecture of Love',
@@ -40,6 +42,7 @@ class FilmSeeder extends Seeder
                 'usia_rating' => '13+',
                 'sinopsis' => 'Dua insan yang melarikan diri dari masa lalu menemukan kembali makna kehidupan di sudut-sudut kota New York.',
                 'status_tayang' => 'tayang',
+                'poster_url' => 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80',
             ],
             [
                 'judul' => 'Agak Laen 2',
@@ -48,6 +51,7 @@ class FilmSeeder extends Seeder
                 'usia_rating' => '13+',
                 'sinopsis' => 'Empat sekawan penjaga rumah hantu terseret ke dalam kasus misteri baru yang jauh lebih konyol.',
                 'status_tayang' => 'tayang',
+                'poster_url' => 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80',
             ],
             [
                 'judul' => 'Gundala 2: Putra Petir',
@@ -56,6 +60,7 @@ class FilmSeeder extends Seeder
                 'usia_rating' => '13+',
                 'sinopsis' => 'Sancaka menghadapi ancaman tatanan kekacauan baru di ibu kota bersama sekutu pahlawan baru.',
                 'status_tayang' => 'segera',
+                'poster_url' => 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80',
             ],
         ];
 

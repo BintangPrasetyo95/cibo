@@ -16,13 +16,23 @@ class FilmController extends Controller
      */
     public function index(Request $request)
     {
+        $cari = $request->query('cari', '');
+        $status = $request->query('status', '');
+
         $films = Film::with('jadwals')
+            ->when($cari, fn ($q) => $q->where('judul', 'like', "%{$cari}%"))
+            ->when($status, fn ($q) => $q->where('status_tayang', $status))
             ->orderBy('id', 'desc')
-            ->paginate(9);
+            ->paginate(6)
+            ->withQueryString();
 
         return Inertia::render('film/index', [
             'judul' => 'Katalog Film CIBO',
             'films' => $films,
+            'filters' => [
+                'cari' => $cari,
+                'status' => $status,
+            ],
             'can' => [
                 'tambah' => $request->user()?->can('create', Film::class) ?? false,
             ],

@@ -7,22 +7,22 @@ export default function PesanFlash() {
     if (!flash?.sukses && !flash?.galat) return null;
 
     return (
-        <div className="mb-6 space-y-2">
+        <div className="mb-8 space-y-2">
             {flash?.sukses && (
-                <div role="status" className="rounded-xl bg-emerald-50 border border-emerald-300 p-4 text-emerald-900 flex items-center justify-between shadow-sm">
-                    <div className="flex items-center space-x-3">
-                        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold">&check;</span>
-                        <span className="font-medium text-sm">{flash.sukses}</span>
-                    </div>
+                <div
+                    role="status"
+                    className="bg-[#E5C185]/15 px-4 py-3 text-[#E5C185] text-xs font-medium"
+                >
+                    {flash.sukses}
                 </div>
             )}
 
             {flash?.galat && (
-                <div role="alert" className="rounded-xl bg-rose-50 border border-rose-300 p-4 text-rose-900 flex items-center justify-between shadow-sm">
-                    <div className="flex items-center space-x-3">
-                        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold">&times;</span>
-                        <span className="font-medium text-sm">{flash.galat}</span>
-                    </div>
+                <div
+                    role="alert"
+                    className="bg-rose-500/10 px-4 py-3 text-rose-300 text-xs font-medium"
+                >
+                    {flash.galat}
                 </div>
             )}
         </div>

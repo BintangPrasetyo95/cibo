@@ -1,54 +1,174 @@
-import React from 'react';
-import { Head, Link } from '@inertiajs/react';
+import React, { useState } from 'react';
+import { Head, Link, router } from '@inertiajs/react';
 import AppLayout from '@/layouts/AppLayout';
 import BarisFilm from '@/components/BarisFilm';
 import Kosong from '@/components/Kosong';
 
-export default function Index({ films, judul, can }) {
+export default function Index({ films, judul, can, filters = {} }) {
+    const [cari, setCari] = useState(filters.cari || '');
+    const statusAktif = filters.status || '';
+
+    function terapkanFilter(nextCari, nextStatus) {
+        router.get(
+            '/film',
+            {
+                ...(nextCari ? { cari: nextCari } : {}),
+                ...(nextStatus ? { status: nextStatus } : {}),
+            },
+            { preserveState: true, preserveScroll: true, replace: true }
+        );
+    }
+
+    function handleCari(e) {
+        e.preventDefault();
+        terapkanFilter(cari, statusAktif);
+    }
+    const spotlight =
+        films.data.find((f) => f.status_tayang?.toLowerCase() === 'tayang') ||
+        films.data[0] ||
+        null;
+
     return (
         <AppLayout>
-            <Head title={judul || 'Katalog Film CIBO'} />
+            <Head title={judul || 'Katalog Film'} />
 
-            <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
-                <div>
-                    <h1 className="text-3xl font-extrabold text-slate-900">{judul}</h1>
-                    <p className="text-sm text-slate-500 mt-1">
-                        Daftar katalog film bioskop aktif &bull; Otorisasi dikontrol server melalui Policy.
-                    </p>
+            <div className="flex flex-wrap justify-between items-end gap-6 mb-10">
+                <div className="max-w-xl">
+                    <h1 className="text-3xl sm:text-5xl font-bold text-[#F5F2EE] tracking-tight leading-tight">
+                        Film pilihan minggu ini.
+                    </h1>
                 </div>
 
-                {/* Tombol Tambah Hanya Ditampilkan Bila can.tambah bernilai true (Pertemuan 7 Slide 21 & 22) */}
-                {can?.tambah ? (
+                {can?.tambah && (
                     <Link
                         href="/film/create"
-                        className="inline-flex items-center bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition"
+                        className="inline-flex items-center gap-1.5 bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F] text-xs font-semibold tracking-wide px-4 py-2.5 transition-colors"
                     >
-                        + Tambah Film Baru
+                        <span>+</span>
+                        <span>Tambah Film</span>
                     </Link>
-                ) : (
-                    <div className="text-xs text-slate-400 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg">
-                        Mode kasir: Hanya dapat melihat katalog
-                    </div>
                 )}
             </div>
 
-            {/* Grid Katalog Film */}
+            {/* Spotlight Film */}
+            {spotlight && (
+                <Link
+                    href={`/film/${spotlight.id}`}
+                    className="block mb-12 overflow-hidden bg-[#1C1815] relative group min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] flex items-end"
+                >
+                    {spotlight.poster_url && (
+                        <img
+                            src={spotlight.poster_url}
+                            alt={spotlight.judul}
+                            className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-700 ease-out"
+                        />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#181412] via-[#1C1815]/80 to-transparent" />
+                    <svg
+                        className="absolute right-0 top-0 h-full w-2/3 text-[#E5C185]/[0.06] pointer-events-none"
+                        viewBox="0 0 600 340"
+                        fill="none"
+                    >
+                        <path
+                            d="M40 300C180 140 320 340 480 120C540 40 600 80 640 40"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                        />
+                        <path
+                            d="M100 340C240 180 380 360 540 160"
+                            stroke="currentColor"
+                            strokeWidth="1"
+                        />
+                    </svg>
+
+                    <div className="relative z-10 w-full p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div className="max-w-2xl">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#E5C185] block mb-2.5">
+                                HOT
+                            </span>
+                            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F5F2EE] group-hover:text-[#E5C185] transition-colors tracking-tight mb-2.5">
+                                {spotlight.judul}
+                            </h2>
+                            <p className="text-sm text-stone-300/80 leading-relaxed line-clamp-2">
+                                {spotlight.sinopsis}
+                            </p>
+                        </div>
+
+                        <div className="shrink-0">
+                            <span className="inline-block bg-[#E5C185] group-hover:bg-[#edd09e] text-[#221E1B] text-xs font-semibold px-5 py-2.5 transition-colors">
+                                Lihat Jadwal
+                            </span>
+                        </div>
+                    </div>
+                </Link>
+            )}
+
+            {/* Pencarian & Filter */}
+            <div className="space-y-4 mb-10">
+                <form onSubmit={handleCari} className="w-full relative">
+                    <svg
+                        className="w-4 h-4 text-stone-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    >
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input
+                        type="search"
+                        value={cari}
+                        onChange={(e) => {
+                            setCari(e.target.value);
+                            if (e.target.value === '') {
+                                terapkanFilter('', statusAktif);
+                            }
+                        }}
+                        placeholder="Cari judul film..."
+                        className="w-full rounded-md pl-11 pr-4 py-3 text-sm text-[#F5F2EE] placeholder-stone-500 bg-[#1C1815] focus:outline-none focus:ring-1 focus:ring-[#E5C185]/40"
+                    />
+                </form>
+
+                <div className="flex flex-wrap justify-center items-center gap-2">
+                    {[
+                        { label: 'Semua', value: '' },
+                        { label: 'Sedang Tayang', value: 'tayang' },
+                        { label: 'Segera', value: 'segera' },
+                    ].map((tab) => (
+                        <button
+                            key={tab.value}
+                            type="button"
+                            onClick={() => terapkanFilter(cari, tab.value)}
+                            className={`px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                                statusAktif === tab.value
+                                    ? 'bg-[#E5C185] text-[#221E1B] font-semibold'
+                                    : 'bg-[#1C1815] text-stone-400 hover:text-[#F5F2EE]'
+                            }`}
+                        >
+                            {tab.label}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {films.data.map((f) => (
                     <BarisFilm key={f.id} film={f} canTambah={can?.tambah} />
                 ))}
 
-                {/* Keadaan Data Kosong */}
                 {films.data.length === 0 && (
                     <Kosong
-                        pesan="Belum ada data film terdaftar di sistem CIBO."
+                        pesan="Belum ada data film terdaftar."
                         aksi={
                             can?.tambah ? (
                                 <Link
                                     href="/film/create"
-                                    className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm transition"
+                                    className="inline-block bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F] text-xs font-semibold px-5 py-2.5 transition-colors"
                                 >
-                                    + Tambah Film Sekarang
+                                    + Tambah Film
                                 </Link>
                             ) : null
                         }
@@ -56,18 +176,17 @@ export default function Index({ films, judul, can }) {
                 )}
             </div>
 
-            {/* Paginasi Inertia */}
             {films.links && films.links.length > 3 && (
-                <div className="mt-8 flex justify-center space-x-1">
+                <div className="mt-14 flex justify-center flex-wrap gap-2">
                     {films.links.map((link, idx) => (
                         <Link
                             key={idx}
                             href={link.url || '#'}
-                            className={`px-3 py-2 text-xs font-medium rounded-md border ${
+                            className={`px-3.5 py-2 text-xs font-medium transition-colors ${
                                 link.active
-                                    ? 'bg-emerald-600 text-white border-emerald-600'
-                                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                            } ${!link.url ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                    ? 'bg-[#E5C185] text-[#14110F] font-semibold'
+                                    : 'bg-[#1C1815] text-stone-400 hover:text-[#F5F2EE]'
+                            } ${!link.url ? 'opacity-35 cursor-not-allowed pointer-events-none' : ''}`}
                             dangerouslySetInnerHTML={{ __html: link.label }}
                         />
                     ))}
