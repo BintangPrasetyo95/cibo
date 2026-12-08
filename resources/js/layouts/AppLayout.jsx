@@ -64,6 +64,12 @@ export default function AppLayout({ children }) {
                         >
                             Katalog
                         </Link>
+                        <Link
+                            href={route('jadwal.index')}
+                            className="text-xs font-medium tracking-wide text-stone-300 hover:text-[#E5C185] transition-colors"
+                        >
+                            Jadwal
+                        </Link>
 
                         {auth?.user ? (
                             <div className="flex items-center gap-3 sm:gap-5 pl-3 sm:pl-5">
