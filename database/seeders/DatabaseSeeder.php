@@ -11,11 +11,10 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database (Pertemuan 7 Slide 20).
+     * Seed the application's database (Pertemuan 3 & 7).
      */
     public function run(): void
     {
-        // 1. Akun Admin Utama
         User::updateOrCreate(
             ['email' => 'admin@cibo.test'],
             [
@@ -25,7 +24,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 2. Akun Petugas Loket / Kasir
         User::updateOrCreate(
             ['email' => 'kasir@cibo.test'],
             [
@@ -35,9 +33,10 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 3. Panggil Seeder Film, Jadwal, dan Pemesanan
         $this->call([
             FilmSeeder::class,
+            JadwalSeeder::class,
+            PemesananSeeder::class,
         ]);
     }
 }

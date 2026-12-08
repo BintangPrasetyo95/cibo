@@ -6,22 +6,39 @@ use App\Http\Requests\StoreFilmRequest;
 use App\Http\Requests\UpdateFilmRequest;
 use App\Models\Film;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 
 class FilmController extends Controller
 {
     /**
-     * Menampilkan daftar film dengan otorisasi & props 'can' (Pertemuan 7 Slide 21).
+     * Menampilkan daftar film dengan pencarian ILIKE PostgreSQL,
+     * filter bertingkat (status, rating umur, tanggal tayang), dan props 'can'.
      */
     public function index(Request $request)
     {
-        $cari = $request->query('cari', '');
-        $status = $request->query('status', '');
+        $cari = trim((string) $request->query('cari', ''));
+        $status = trim((string) $request->query('status', ''));
+        $rating = trim((string) $request->query('rating', ''));
+        $tanggal = trim((string) $request->query('tanggal', ''));
+        $operator = DB::connection()->getDriverName() === 'pgsql' ? 'ilike' : 'like';
 
-        $films = Film::with('jadwals')
-            ->when($cari, fn ($q) => $q->where('judul', 'like', "%{$cari}%"))
-            ->when($status, fn ($q) => $q->where('status_tayang', $status))
+        $films = Film::with([
+            'jadwals' => fn ($q) => $q->orderBy('tanggal')->orderBy('jam_mulai'),
+        ])
+            ->withCount('jadwals')
+            ->when($cari !== '', function ($q) use ($cari, $operator) {
+                $q->where(function ($sub) use ($cari, $operator) {
+                    $sub->where('judul', $operator, "%{$cari}%")
+                        ->orWhere('genre', $operator, "%{$cari}%");
+                });
+            })
+            ->when($status !== '', fn ($q) => $q->where('status_tayang', $status))
+            ->when($rating !== '', fn ($q) => $q->where('usia_rating', $rating))
+            ->when($tanggal !== '', function ($q) use ($tanggal) {
+                $q->whereHas('jadwals', fn ($j) => $j->whereDate('tanggal', $tanggal));
+            })
             ->orderBy('id', 'desc')
             ->paginate(6)
             ->withQueryString();
@@ -32,6 +49,8 @@ class FilmController extends Controller
             'filters' => [
                 'cari' => $cari,
                 'status' => $status,
+                'rating' => $rating,
+                'tanggal' => $tanggal,
             ],
             'can' => [
                 'tambah' => $request->user()?->can('create', Film::class) ?? false,
@@ -41,7 +60,6 @@ class FilmController extends Controller
 
     /**
      * Menampilkan formulir tambah film.
-     * Dilindungi Gate::authorize (Pertemuan 7 Slide 18 & 19).
      */
     public function create()
     {
@@ -54,7 +72,6 @@ class FilmController extends Controller
 
     /**
      * Menyimpan data film baru.
-     * Dilindungi Gate::authorize (Pertemuan 7 Slide 18 & 19).
      */
     public function store(StoreFilmRequest $request)
     {
@@ -68,11 +85,15 @@ class FilmController extends Controller
     }
 
     /**
-     * Menampilkan rincian film dengan hak akses spesifik data (Pertemuan 7 Slide 21).
+     * Menampilkan rincian film beserta jadwal tayang (eager loading anti N+1).
      */
     public function show(Request $request, Film $film)
     {
-        $film->load('jadwals');
+        $film->load([
+            'jadwals' => fn ($q) => $q->withCount('pemesanans')
+                ->orderBy('tanggal')
+                ->orderBy('jam_mulai'),
+        ]);
 
         return Inertia::render('film/show', [
             'judul' => $film->judul,
@@ -86,7 +107,6 @@ class FilmController extends Controller
 
     /**
      * Menampilkan formulir ubah film.
-     * Dilindungi Gate::authorize (Pertemuan 7 Slide 18 & 19).
      */
     public function edit(Film $film)
     {
@@ -100,7 +120,6 @@ class FilmController extends Controller
 
     /**
      * Menyimpan pembaruan data film.
-     * Dilindungi Gate::authorize (Pertemuan 7 Slide 18 & 19).
      */
     public function update(UpdateFilmRequest $request, Film $film)
     {
@@ -115,7 +134,6 @@ class FilmController extends Controller
 
     /**
      * Menghapus film dari sistem.
-     * Dilindungi Gate::authorize (Pertemuan 7 Slide 18 & 19).
      */
     public function destroy(Film $film)
     {
