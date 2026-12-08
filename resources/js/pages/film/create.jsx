@@ -16,7 +16,7 @@ export default function Create({ judul }) {
 
     function kirim(e) {
         e.preventDefault();
-        post('/film');
+        post(route('film.store'));
     }
 
     const inputClass = (hasError) =>
@@ -31,7 +31,7 @@ export default function Create({ judul }) {
             <div className="max-w-2xl mx-auto">
                 <div className="mb-6">
                     <Link
-                        href="/film"
+                        href={route('film.index')}
                         className="inline-flex items-center px-4 py-2 rounded-md bg-[#2C2623] hover:bg-[#38302C] text-stone-200 text-xs font-medium transition-colors"
                     >
                         Kembali
@@ -170,7 +170,7 @@ export default function Create({ judul }) {
 
                         <div className="pt-4 flex items-center justify-end gap-3">
                             <Link
-                                href="/film"
+                                href={route('film.index')}
                                 className="px-4 py-2.5 rounded-md bg-[#2C2623] hover:bg-[#38302C] text-xs font-medium text-stone-200 transition-colors"
                             >
                                 Batal

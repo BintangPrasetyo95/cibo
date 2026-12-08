@@ -14,7 +14,7 @@ export default function BarisFilm({ film, canTambah }) {
 
     return (
         <article
-            onClick={() => router.visit(`/film/${film.id}`)}
+            onClick={() => router.visit(route('film.show', film.id))}
             className="relative overflow-hidden bg-[#1C1815] aspect-[3/4] flex flex-col justify-between group cursor-pointer"
         >
             {/* Background Poster / Placeholder */}
@@ -61,7 +61,7 @@ export default function BarisFilm({ film, canTambah }) {
                     <div className="flex items-center gap-4">
                         {canTambah && (
                             <Link
-                                href={`/film/${film.id}/edit`}
+                                href={route('film.edit', film.id)}
                                 className="text-stone-300 hover:text-white transition-colors"
                             >
                                 Ubah
@@ -79,7 +79,7 @@ export default function BarisFilm({ film, canTambah }) {
                                 {konfirmasi ? (
                                     <div className="flex items-center gap-2.5">
                                         <Link
-                                            href={`/film/${film.id}`}
+                                            href={route('film.destroy', film.id)}
                                             method="delete"
                                             as="button"
                                             className="text-rose-400 hover:text-rose-300 font-semibold cursor-pointer"

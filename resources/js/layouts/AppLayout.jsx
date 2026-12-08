@@ -51,7 +51,7 @@ export default function AppLayout({ children }) {
             <header className="fixed top-0 inset-x-0 z-50 bg-[#221E1B]/85 backdrop-blur-xl">
                 <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex justify-between items-center gap-3">
                     <Link
-                        href="/film"
+                        href={route('film.index')}
                         className="text-base sm:text-lg font-bold tracking-[0.12em] text-[#F5F2EE] hover:text-[#E5C185] transition-colors shrink-0"
                     >
                         CIBO
@@ -59,7 +59,7 @@ export default function AppLayout({ children }) {
 
                     <nav className="flex items-center gap-4 sm:gap-7 text-xs tracking-wide">
                         <Link
-                            href="/film"
+                            href={route('film.index')}
                             className="text-stone-300 hover:text-[#F5F2EE] transition-colors whitespace-nowrap"
                         >
                             Katalog
@@ -75,7 +75,7 @@ export default function AppLayout({ children }) {
                                     </span>
                                 </span>
                                 <Link
-                                    href="/logout"
+                                    href={route('logout')}
                                     method="post"
                                     as="button"
                                     className="text-stone-400 hover:text-rose-400 transition-colors cursor-pointer whitespace-nowrap"
@@ -86,13 +86,13 @@ export default function AppLayout({ children }) {
                         ) : (
                             <div className="flex items-center gap-3 sm:gap-5 pl-3 sm:pl-5">
                                 <Link
-                                    href="/login"
+                                    href={route('login')}
                                     className="text-stone-300 hover:text-[#F5F2EE] transition-colors whitespace-nowrap"
                                 >
                                     Masuk
                                 </Link>
                                 <Link
-                                    href="/register"
+                                    href={route('register')}
                                     className="bg-[#E5C185] hover:bg-[#edd09e] text-[#221E1B] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-md font-semibold transition-colors whitespace-nowrap"
                                 >
                                     Daftar

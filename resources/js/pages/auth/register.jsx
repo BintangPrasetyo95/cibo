@@ -14,7 +14,7 @@ export default function Register({ judul }) {
 
     function kirim(e) {
         e.preventDefault();
-        post('/register');
+        post(route('register'));
     }
 
     const inputClass = (hasError) =>
@@ -134,7 +134,7 @@ export default function Register({ judul }) {
 
                         <div className="text-center pt-4 text-xs text-zinc-500">
                             Sudah punya akun?{' '}
-                            <Link href="/login" className="text-white hover:text-zinc-300 font-medium">
+                            <Link href={route('login')} className="text-white hover:text-zinc-300 font-medium">
                                 Masuk
                             </Link>
                         </div>

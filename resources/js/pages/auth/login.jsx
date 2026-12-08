@@ -12,7 +12,7 @@ export default function Login({ judul }) {
 
     function kirim(e) {
         e.preventDefault();
-        post('/login');
+        post(route('login'));
     }
 
     const inputClass = (hasError) =>
@@ -93,7 +93,7 @@ export default function Login({ judul }) {
 
                         <div className="text-center pt-4 text-xs text-zinc-500">
                             Belum memiliki akun?{' '}
-                            <Link href="/register" className="text-white hover:text-zinc-300 font-medium">
+                            <Link href={route('register')} className="text-white hover:text-zinc-300 font-medium">
                                 Daftar
                             </Link>
                         </div>

@@ -24,7 +24,7 @@ export default function Show({ film, can }) {
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
                     <div className="w-full lg:w-80 xl:w-96 shrink-0 space-y-4 lg:sticky lg:top-24">
                         <Link
-                            href="/film"
+                            href={route('film.index')}
                             className="inline-flex items-center px-4 py-2 bg-[#2C2623] hover:bg-[#38302C] text-stone-200 text-xs font-medium transition-colors"
                         >
                             Kembali
@@ -203,7 +203,7 @@ export default function Show({ film, can }) {
                             <div className="pt-4 flex flex-wrap justify-end items-center gap-4 text-sm">
                                 {can?.ubah && (
                                     <Link
-                                        href={`/film/${film.id}/edit`}
+                                        href={route('film.edit', film.id)}
                                         className="bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F] font-semibold px-4 py-2 text-xs transition-colors"
                                     >
                                         Ubah Film
@@ -216,7 +216,7 @@ export default function Show({ film, can }) {
                                             <div className="flex items-center gap-3">
                                                 <span className="text-rose-400 text-xs font-medium">Hapus permanen?</span>
                                                 <Link
-                                                    href={`/film/${film.id}`}
+                                                    href={route('film.destroy', film.id)}
                                                     method="delete"
                                                     as="button"
                                                     className="text-rose-400 hover:text-rose-300 font-semibold text-xs cursor-pointer"

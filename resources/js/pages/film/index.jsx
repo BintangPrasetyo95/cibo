@@ -9,8 +9,7 @@ export default function Index({ films, judul, can, filters = {} }) {
     const statusAktif = filters.status || '';
 
     function terapkanFilter(nextCari, nextStatus) {
-        router.get(
-            '/film',
+        router.get(route('film.index'),
             {
                 ...(nextCari ? { cari: nextCari } : {}),
                 ...(nextStatus ? { status: nextStatus } : {}),
@@ -41,7 +40,7 @@ export default function Index({ films, judul, can, filters = {} }) {
 
                 {can?.tambah && (
                     <Link
-                        href="/film/create"
+                        href={route('film.create')}
                         className="inline-flex items-center gap-1.5 bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F] text-xs font-semibold tracking-wide px-4 py-2.5 transition-colors"
                     >
                         <span>+</span>
@@ -53,7 +52,7 @@ export default function Index({ films, judul, can, filters = {} }) {
             {/* Spotlight Film */}
             {spotlight && (
                 <Link
-                    href={`/film/${spotlight.id}`}
+                    href={route('film.show', spotlight.id)}
                     className="block mb-12 overflow-hidden bg-[#1C1815] relative group min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] flex items-end"
                 >
                     {spotlight.poster_url && (
@@ -165,7 +164,7 @@ export default function Index({ films, judul, can, filters = {} }) {
                         aksi={
                             can?.tambah ? (
                                 <Link
-                                    href="/film/create"
+                                    href={route('film.create')}
                                     className="inline-block bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F] text-xs font-semibold px-5 py-2.5 transition-colors"
                                 >
                                     + Tambah Film

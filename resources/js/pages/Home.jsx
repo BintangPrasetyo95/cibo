@@ -12,13 +12,13 @@ export default function Home({ pesan }) {
                 <p className="text-zinc-400 text-base leading-relaxed">{pesan}</p>
                 <div className="pt-2 flex flex-wrap justify-center gap-4">
                     <Link
-                        href="/film"
+                        href={route('film.index')}
                         className="bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs tracking-wide px-6 py-3 rounded-md transition-colors"
                     >
                         Katalog Film
                     </Link>
                     <Link
-                        href="/login"
+                        href={route('login')}
                         className="bg-[#111114] hover:bg-[#18181C] text-zinc-200 font-medium text-xs tracking-wide px-6 py-3 rounded-md transition-colors"
                     >
                         Masuk
