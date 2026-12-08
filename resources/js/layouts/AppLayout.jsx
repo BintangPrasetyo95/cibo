@@ -3,7 +3,7 @@ import { Link, usePage } from '@inertiajs/react';
 import PesanFlash from '@/components/PesanFlash';
 
 export default function AppLayout({ children }) {
-    const { auth } = usePage().props;
+    const { auth, can } = usePage().props;
 
     return (
         <div className="bg-[#221E1B] text-[#F5F2EE] min-h-screen flex flex-col relative overflow-x-clip">
@@ -70,6 +70,22 @@ export default function AppLayout({ children }) {
                         >
                             Jadwal
                         </Link>
+                        {can?.kelolaPemesanan && (
+                            <Link
+                                href={route('pemesanan.index')}
+                                className="text-xs font-medium tracking-wide text-stone-300 hover:text-[#E5C185] transition-colors"
+                            >
+                                Pemesanan
+                            </Link>
+                        )}
+                        {can?.melihatLaporan && (
+                            <Link
+                                href={route('laporan.index')}
+                                className="text-xs font-medium tracking-wide text-stone-300 hover:text-[#E5C185] transition-colors"
+                            >
+                                Laporan
+                            </Link>
+                        )}
 
                         {auth?.user ? (
                             <div className="flex items-center gap-3 sm:gap-5 pl-3 sm:pl-5">

@@ -59,6 +59,12 @@ export default function Show({ jadwal, kursiTerisi = [], judul, can }) {
                 </Link>
 
                 <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                        href={route('pemesanan.create', { jadwal_id: jadwal.id })}
+                        className="inline-flex items-center gap-1.5 bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F] text-xs font-semibold px-4 py-2 transition-colors"
+                    >
+                        + Pesan Kursi
+                    </Link>
                     {can?.ubah && (
                         <Link
                             href={route('jadwal.edit', jadwal.id)}
