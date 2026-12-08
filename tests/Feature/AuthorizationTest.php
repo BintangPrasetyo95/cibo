@@ -5,10 +5,13 @@ namespace Tests\Feature;
 use App\Models\Film;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AuthorizationTest extends TestCase
 {
+    use RefreshDatabase;
+
     private User $admin;
     private User $kasir;
     private Film $film;

@@ -2,6 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Film;
+use App\Models\Jadwal;
+use App\Models\Pemesanan;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -40,14 +43,16 @@ class HandleInertiaRequests extends Middleware
                     'email' => $user->email,
                     'peran' => $user->peran,
                 ] : null,
+                'can' => [
+                    'kelolaFilm' => $user?->can('create', Film::class) ?? false,
+                    'kelolaJadwal' => $user?->can('create', Jadwal::class) ?? false,
+                    'kelolaPemesanan' => $user?->can('viewAny', Pemesanan::class) ?? false,
+                    'melihatLaporan' => $user?->can('melihat-laporan') ?? false,
+                ],
             ],
             'flash' => [
                 'sukses' => fn () => $request->session()->get('sukses'),
                 'galat' => fn () => $request->session()->get('galat'),
-            ],
-            'can' => [
-                'melihatLaporan' => fn () => $user?->can('melihat-laporan') ?? false,
-                'kelolaPemesanan' => fn () => $user !== null && in_array($user->peran, ['admin', 'kasir'], true),
             ],
         ];
     }

@@ -17,6 +17,8 @@ class LaporanController extends Controller
         $totalPendapatan = (float) Pemesanan::where('status_bayar', 'lunas')->sum('total_bayar');
         $totalTiketLunas = Pemesanan::where('status_bayar', 'lunas')->count();
         $totalTiketBatal = Pemesanan::where('status_bayar', 'batal')->count();
+        $totalFilm = Film::count();
+        $totalJadwal = Jadwal::count();
 
         $rekapFilm = Film::with([
             'jadwals.pemesanans' => fn ($q) => $q->where('status_bayar', 'lunas'),
@@ -36,6 +38,7 @@ class LaporanController extends Controller
                     'id' => $film->id,
                     'judul' => $film->judul,
                     'genre' => $film->genre,
+                    'usia_rating' => $film->usia_rating,
                     'status_tayang' => $film->status_tayang,
                     'jumlah_jadwal' => $film->jadwals->count(),
                     'tiket_terjual' => $tiketTerjual,
@@ -76,16 +79,35 @@ class LaporanController extends Controller
             ? 0
             : round($rekapStudio->avg('okupansi_persen'), 1);
 
+        $transaksiTerbaru = Pemesanan::with(['jadwal.film', 'user'])
+            ->orderByDesc('id')
+            ->take(8)
+            ->get()
+            ->map(fn (Pemesanan $item) => [
+                'id' => $item->id,
+                'kode_booking' => $item->kode_booking,
+                'nama_pemesan' => $item->nama_pemesan,
+                'nomor_kursi' => $item->nomor_kursi,
+                'total_bayar' => (float) $item->total_bayar,
+                'status_bayar' => $item->status_bayar,
+                'film_judul' => $item->jadwal?->film?->judul ?? '-',
+                'nama_studio' => $item->jadwal?->nama_studio ?? '-',
+                'petugas' => $item->user?->name ?? 'Sistem',
+            ]);
+
         return Inertia::render('laporan/index', [
-            'judul' => 'Laporan Penjualan & Okupansi',
+            'judul' => 'Dashboard & Laporan Admin',
             'ringkasan' => [
                 'total_pendapatan' => $totalPendapatan,
                 'total_tiket_lunas' => $totalTiketLunas,
                 'total_tiket_batal' => $totalTiketBatal,
                 'rata_okupansi' => $rataOkupansi,
+                'total_film' => $totalFilm,
+                'total_jadwal' => $totalJadwal,
             ],
             'rekapFilm' => $rekapFilm,
             'rekapStudio' => $rekapStudio,
+            'transaksiTerbaru' => $transaksiTerbaru,
         ]);
     }
 }

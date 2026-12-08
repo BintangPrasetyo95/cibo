@@ -5,10 +5,13 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AuthenticationFlowTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_halaman_login_dapat_dibuka_oleh_tamu(): void
     {
         $response = $this->get(route('login'));
