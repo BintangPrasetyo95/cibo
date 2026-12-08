@@ -7,7 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    @viteReactRefresh
+    @routes
+        @viteReactRefresh
     @vite('resources/css/app.css') <!-- BARIS INI WAJIB ADA BIAR TAILWIND CSS NYA MASUK -->
     @vite('resources/js/app.jsx')
     @inertiaHead
