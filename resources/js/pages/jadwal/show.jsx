@@ -1,5 +1,5 @@
-import React from 'react';
-import { Head, Link } from '@inertiajs/react';
+import React, { useState } from 'react';
+import { Head, Link, router } from '@inertiajs/react';
 import AppLayout from '@/layouts/AppLayout';
 import Kosong from '@/components/Kosong';
 
@@ -27,16 +27,29 @@ function formatTanggal(nilai) {
 }
 
 export default function Show({ jadwal, kursiTerisi = [], judul, can }) {
+    const [konfirmasiHapus, setKonfirmasiHapus] = useState(false);
+    const [menghapus, setMenghapus] = useState(false);
+
     const setTerisi = new Set(kursiTerisi);
     const totalKursi = Number(jadwal.total_kursi ?? 40);
     const sisaKursi = Math.max(0, totalKursi - kursiTerisi.length);
     const daftarPemesanan = jadwal.pemesanans || [];
 
+    function handleHapus() {
+        router.delete(route('jadwal.destroy', jadwal.id), {
+            onStart: () => setMenghapus(true),
+            onFinish: () => {
+                setMenghapus(false);
+                setKonfirmasiHapus(false);
+            },
+        });
+    }
+
     return (
         <AppLayout>
             <Head title={judul || 'Rincian Jadwal'} />
 
-            <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
+            <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
                 <Link
                     href={route('jadwal.index')}
                     className="inline-flex items-center gap-2 text-xs text-stone-400 hover:text-[#E5C185] transition-colors"
@@ -45,15 +58,53 @@ export default function Show({ jadwal, kursiTerisi = [], judul, can }) {
                     <span>Kembali ke Daftar Jadwal</span>
                 </Link>
 
-                {can?.ubah && (
-                    <Link
-                        href={route('jadwal.edit', jadwal.id)}
-                        className="inline-flex items-center gap-1.5 border border-[#E5C185]/60 hover:bg-[#E5C185] text-[#E5C185] hover:text-[#14110F] text-xs font-semibold px-4 py-2 transition-colors"
-                    >
-                        Ubah Jadwal
-                    </Link>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                    {can?.ubah && (
+                        <Link
+                            href={route('jadwal.edit', jadwal.id)}
+                            className="inline-flex items-center gap-1.5 border border-[#E5C185]/60 hover:bg-[#E5C185] text-[#E5C185] hover:text-[#14110F] text-xs font-semibold px-4 py-2 transition-colors"
+                        >
+                            Ubah Jadwal
+                        </Link>
+                    )}
+
+                    {can?.hapus && !konfirmasiHapus && (
+                        <button
+                            type="button"
+                            onClick={() => setKonfirmasiHapus(true)}
+                            className="inline-flex items-center gap-1.5 border border-red-500/40 hover:bg-red-500/15 text-red-400 text-xs font-semibold px-4 py-2 transition-colors cursor-pointer"
+                        >
+                            Hapus Jadwal
+                        </button>
+                    )}
+                </div>
             </div>
+
+            {can?.hapus && konfirmasiHapus && (
+                <div className="mb-8 border border-red-500/35 bg-red-500/10 px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+                    <p className="text-xs text-red-200">
+                        Konfirmasi penghapusan: seluruh data jadwal tayang ini akan dihapus permanen.
+                    </p>
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            disabled={menghapus}
+                            onClick={handleHapus}
+                            className="bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white text-xs font-semibold px-4 py-2 transition-colors cursor-pointer"
+                        >
+                            {menghapus ? 'Menghapus...' : 'Ya, Hapus Jadwal'}
+                        </button>
+                        <button
+                            type="button"
+                            disabled={menghapus}
+                            onClick={() => setKonfirmasiHapus(false)}
+                            className="border border-stone-700 text-stone-300 hover:text-white text-xs px-3.5 py-2 transition-colors cursor-pointer"
+                        >
+                            Batal
+                        </button>
+                    </div>
+                </div>
+            )}
 
             {/* Ringkasan Jadwal & Film */}
             <div className="bg-[#1C1815] border border-stone-800/80 p-6 sm:p-8 mb-8">
