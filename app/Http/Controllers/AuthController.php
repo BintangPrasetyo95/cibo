@@ -18,7 +18,7 @@ class AuthController extends Controller
     public function tampilLogin()
     {
         if (Auth::check()) {
-            return redirect()->route('film.index');
+            return redirect()->route('film.index')->with('sukses', 'Aksi autentikasi berhasil diproses.');
         }
 
         return Inertia::render('auth/login', [
@@ -49,7 +49,7 @@ class AuthController extends Controller
         // Putar ulang sesi untuk menangkal serangan Session Fixation (Pertemuan 7 Slide 7)
         $request->session()->regenerate();
 
-        return redirect()->intended(route('film.index'));
+        return redirect()->intended(route('film.index'))->with('sukses', 'Selamat datang kembali di CIBO.');
     }
 
     /**
@@ -58,7 +58,7 @@ class AuthController extends Controller
     public function tampilRegister()
     {
         if (Auth::check()) {
-            return redirect()->route('film.index');
+            return redirect()->route('film.index')->with('sukses', 'Aksi autentikasi berhasil diproses.');
         }
 
         return Inertia::render('auth/register', [
@@ -96,7 +96,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('film.index');
+        return redirect()->route('film.index')->with('sukses', 'Aksi autentikasi berhasil diproses.');
     }
 
     /**
@@ -109,6 +109,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('film.index');
+        return redirect()->route('film.index')->with('sukses', 'Aksi autentikasi berhasil diproses.');
     }
 }
