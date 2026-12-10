@@ -75,7 +75,6 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:100', 'unique:users,email'],
             'password' => ['required', 'string', 'confirmed', Password::min(8)],
-            'peran' => ['nullable', 'string', 'in:admin,kasir'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Email wajib diisi.',
@@ -90,7 +89,9 @@ class AuthController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'peran' => $validated['peran'] ?? 'kasir',
+            // Peran TIDAK diambil dari input klien: pendaftar publik selalu 'kasir'.
+            // Akun admin hanya dibuat lewat seeder (Pertemuan 7: server yang menegakkan, bukan antarmuka).
+            'peran' => 'kasir',
         ]);
 
         Auth::login($user);

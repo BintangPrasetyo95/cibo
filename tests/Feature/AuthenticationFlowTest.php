@@ -27,7 +27,6 @@ class AuthenticationFlowTest extends TestCase
         $user = User::factory()->create([
             'email' => $email,
             'password' => Hash::make('password123'),
-            'peran' => 'kasir',
         ]);
 
         $response = $this->post('/login', [
@@ -74,18 +73,34 @@ class AuthenticationFlowTest extends TestCase
             'email' => $email,
             'password' => 'password123',
             'password_confirmation' => 'password123',
-            'peran' => 'kasir',
         ]);
 
         $response->assertRedirect(route('film.index'));
 
         $this->assertDatabaseHas('users', [
             'email' => $email,
-            'peran' => 'kasir',
         ]);
 
         $user = User::where('email', $email)->first();
         $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_pendaftaran_selalu_menghasilkan_peran_kasir_walau_klien_mengirim_peran_admin(): void
+    {
+        $email = 'nakal.' . uniqid() . '@cibo.test';
+
+        $response = $this->post('/register', [
+            'name' => 'Pendaftar Nakal',
+            'email' => $email,
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+            'peran' => 'admin',
+        ]);
+
+        $response->assertRedirect(route('film.index'));
+
+        $this->assertDatabaseHas('users', ['email' => $email, 'peran' => 'kasir']);
+        $this->assertDatabaseMissing('users', ['email' => $email, 'peran' => 'admin']);
     }
 
     public function test_pendaftaran_gagal_jika_konfirmasi_kata_sandi_tidak_cocok(): void

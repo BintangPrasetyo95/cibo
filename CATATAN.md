@@ -39,4 +39,5 @@ Modul data pertama (`Film`) telah sepenuhnya dialihkan ke antarmuka React 19 tan
   2. **Berhasil:** Pesan flash `flash.sukses` dibagikan global via `HandleInertiaRequests.php` dan dirender oleh `PesanFlash.jsx`.
   3. **Gagal:** Pesan kesalahan validasi server dirender di bawah input.
   4. **Kosong:** Komponen `Kosong.jsx` tampil ramah pengguna jika tidak ada data.
-- **Standar Rute (Pertemuan 2):** Seluruh tautan dan pengiriman formulir di React menggunakan helper `route()` dari Ziggy tanpa alamat URL harfiah.
+- **Standar Rute (Pertemuan 2):** Seluruh tautan dan pengiriman formulir di React menggunakan helper `route()` dari Ziggy tanpa alamat URL harfiah.
+- **Standar Peran (Pertemuan 7):** Peran tidak pernah dipilih klien. Pendaftaran publik selalu menghasilkan `kasir`; akun `admin` hanya dibuat lewat seeder.

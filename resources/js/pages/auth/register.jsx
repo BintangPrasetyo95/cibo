@@ -9,7 +9,6 @@ export default function Register({ judul }) {
         email: '',
         password: '',
         password_confirmation: '',
-        peran: 'kasir',
     });
 
     function kirim(e) {
@@ -66,24 +65,6 @@ export default function Register({ judul }) {
                             />
                             {errors.email && (
                                 <p className="text-rose-400 text-xs mt-1.5">{errors.email}</p>
-                            )}
-                        </div>
-
-                        <div>
-                            <label htmlFor="peran" className="block text-xs font-medium text-zinc-400 mb-2">
-                                Peran Akun <span className="text-rose-400">*</span>
-                            </label>
-                            <select
-                                id="peran"
-                                value={data.peran}
-                                onChange={(e) => setData('peran', e.target.value)}
-                                className={inputClass(errors.peran)}
-                            >
-                                <option value="kasir">Kasir / Petugas Loket</option>
-                                <option value="admin">Administrator</option>
-                            </select>
-                            {errors.peran && (
-                                <p className="text-rose-400 text-xs mt-1.5">{errors.peran}</p>
                             )}
                         </div>
 
