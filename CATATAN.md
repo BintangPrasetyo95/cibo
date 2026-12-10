@@ -41,3 +41,4 @@ Modul data pertama (`Film`) telah sepenuhnya dialihkan ke antarmuka React 19 tan
   4. **Kosong:** Komponen `Kosong.jsx` tampil ramah pengguna jika tidak ada data.
 - **Standar Rute (Pertemuan 2):** Seluruh tautan dan pengiriman formulir di React menggunakan helper `route()` dari Ziggy tanpa alamat URL harfiah.
 - **Standar Peran (Pertemuan 7):** Peran tidak pernah dipilih klien. Pendaftaran publik selalu menghasilkan `kasir`; akun `admin` hanya dibuat lewat seeder.
+- **Tanpa Jalan Pintas Login:** Tidak ada rute masuk tanpa kata sandi. Demo memakai akun seeder (`admin@cibo.test`, `kasir@cibo.test`, kata sandi `password`) lewat formulir login.

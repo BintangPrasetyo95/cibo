@@ -118,6 +118,15 @@ class AuthenticationFlowTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_tidak_ada_jalan_pintas_masuk_tanpa_kata_sandi(): void
+    {
+        foreach (['admin', 'kasir'] as $peran) {
+            $this->get('/login-sebagai/' . $peran)->assertNotFound();
+        }
+
+        $this->assertGuest();
+    }
+
     public function test_pengguna_dapat_keluar_sistem_logout(): void
     {
         $user = User::factory()->create();
