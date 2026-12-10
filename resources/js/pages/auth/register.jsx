@@ -1,7 +1,6 @@
 import React from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import AppLayout from '@/layouts/AppLayout';
-import Kartu from '@/components/Kartu';
 
 export default function Register({ judul }) {
     const { data, setData, post, processing, errors } = useForm({
@@ -17,25 +16,34 @@ export default function Register({ judul }) {
     }
 
     const inputClass = (hasError) =>
-        `w-full rounded-md px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 bg-[#09090B] transition-colors focus:outline-none focus:ring-1 ${
-            hasError ? 'ring-1 ring-rose-500/70 focus:ring-rose-500' : 'focus:ring-white/25'
+        `w-full px-3.5 py-2.5 text-sm text-[#F5F2EE] placeholder-stone-500 bg-[#14110F] border transition-colors focus:outline-none ${
+            hasError
+                ? 'border-rose-500/80 focus:border-rose-400'
+                : 'border-stone-800 focus:border-[#E5C185]'
         }`;
 
     return (
         <AppLayout>
-            <Head title={judul || 'Daftar'} />
+            <Head title={judul || 'Daftar Akun'} />
 
-            <div className="max-w-md mx-auto my-10">
-                <div className="mb-10">
-                    <h1 className="text-2xl font-bold text-white tracking-tight">Daftar Akun</h1>
-                    <p className="text-sm text-zinc-500 mt-1.5">Buat akun baru untuk mengakses sistem CIBO.</p>
+            <div className="max-w-md mx-auto my-6 sm:my-10">
+                <div className="mb-8">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#E5C185]">
+                        Registrasi Staf Loket
+                    </span>
+                    <h1 className="text-3xl font-bold text-[#F5F2EE] tracking-tight mt-1">
+                        Daftar Akun Baru
+                    </h1>
+                    <p className="text-sm text-stone-400 mt-1.5">
+                        Akun yang didaftarkan melalui halaman ini otomatis terdaftar sebagai staf kasir loket.
+                    </p>
                 </div>
 
-                <Kartu>
+                <div className="bg-[#1C1815] border border-stone-800 p-6 sm:p-8">
                     <form onSubmit={kirim} className="space-y-5">
                         <div>
-                            <label htmlFor="name" className="block text-xs font-medium text-zinc-400 mb-2">
-                                Nama Lengkap <span className="text-rose-400">*</span>
+                            <label htmlFor="name" className="block text-xs font-medium text-stone-300 mb-2">
+                                Nama Lengkap <span className="text-[#E5C185]">*</span>
                             </label>
                             <input
                                 id="name"
@@ -52,8 +60,8 @@ export default function Register({ judul }) {
                         </div>
 
                         <div>
-                            <label htmlFor="email" className="block text-xs font-medium text-zinc-400 mb-2">
-                                Alamat Email <span className="text-rose-400">*</span>
+                            <label htmlFor="email" className="block text-xs font-medium text-stone-300 mb-2">
+                                Alamat Email <span className="text-[#E5C185]">*</span>
                             </label>
                             <input
                                 id="email"
@@ -61,7 +69,7 @@ export default function Register({ judul }) {
                                 value={data.email}
                                 onChange={(e) => setData('email', e.target.value)}
                                 className={inputClass(errors.email)}
-                                placeholder="nama@domain.com"
+                                placeholder="nama@cibo.test"
                             />
                             {errors.email && (
                                 <p className="text-rose-400 text-xs mt-1.5">{errors.email}</p>
@@ -69,8 +77,8 @@ export default function Register({ judul }) {
                         </div>
 
                         <div>
-                            <label htmlFor="password" className="block text-xs font-medium text-zinc-400 mb-2">
-                                Kata Sandi <span className="text-rose-400">*</span>
+                            <label htmlFor="password" className="block text-xs font-medium text-stone-300 mb-2">
+                                Kata Sandi <span className="text-[#E5C185]">*</span>
                             </label>
                             <input
                                 id="password"
@@ -86,8 +94,8 @@ export default function Register({ judul }) {
                         </div>
 
                         <div>
-                            <label htmlFor="password_confirmation" className="block text-xs font-medium text-zinc-400 mb-2">
-                                Ulangi Kata Sandi <span className="text-rose-400">*</span>
+                            <label htmlFor="password_confirmation" className="block text-xs font-medium text-stone-300 mb-2">
+                                Ulangi Kata Sandi <span className="text-[#E5C185]">*</span>
                             </label>
                             <input
                                 id="password_confirmation"
@@ -103,24 +111,24 @@ export default function Register({ judul }) {
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className={`w-full py-2.5 rounded-md text-xs font-semibold tracking-wide transition-colors cursor-pointer ${
+                                className={`w-full py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                                     processing
-                                        ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
-                                        : 'bg-white hover:bg-zinc-200 text-zinc-950'
+                                        ? 'bg-stone-800 text-stone-500 cursor-not-allowed'
+                                        : 'bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F]'
                                 }`}
                             >
-                                {processing ? 'Mendaftarkan…' : 'Daftar'}
+                                {processing ? 'Mendaftarkan...' : 'Daftar'}
                             </button>
                         </div>
 
-                        <div className="text-center pt-4 text-xs text-zinc-500">
+                        <div className="text-center pt-4 border-t border-stone-800/80 text-xs text-stone-400">
                             Sudah punya akun?{' '}
-                            <Link href={route('login')} className="text-white hover:text-zinc-300 font-medium">
+                            <Link href={route('login')} className="text-[#E5C185] hover:text-[#edd09e] font-semibold">
                                 Masuk
                             </Link>
                         </div>
                     </form>
-                </Kartu>
+                </div>
             </div>
         </AppLayout>
     );

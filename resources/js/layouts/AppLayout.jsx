@@ -16,21 +16,24 @@ export default function AppLayout({ children }) {
     const izin = auth?.can || {};
     const [menuTerbuka, setMenuTerbuka] = useState(false);
 
+    const isAdmin = user?.peran === 'admin';
+    const isKasir = user?.peran === 'kasir';
+
     const daftarNav = [
         {
-            label: 'Katalog',
+            label: 'Katalog Film',
             href: route('film.index'),
             aktif: isRuteAktif('film.*'),
             tampil: true,
         },
         {
-            label: 'Jadwal',
+            label: 'Jadwal Tayang',
             href: route('jadwal.index'),
             aktif: isRuteAktif('jadwal.*'),
             tampil: true,
         },
         {
-            label: 'Pemesanan',
+            label: isKasir ? 'Loket Tiket' : 'Pemesanan',
             href: route('pemesanan.index'),
             aktif: isRuteAktif('pemesanan.*'),
             tampil: Boolean(izin.kelolaPemesanan),
@@ -50,15 +53,15 @@ export default function AppLayout({ children }) {
     return (
         <div className="min-h-screen bg-[#14110F] text-[#F5F2EE] flex flex-col selection:bg-[#E5C185] selection:text-[#14110F]">
             {/* Bilah Navigasi Utama */}
-            <header className="sticky top-0 z-40 border-b border-stone-800/80 bg-[#14110F]/95 backdrop-blur-md">
+            <header className="sticky top-0 z-40 border-b border-stone-800/90 bg-[#14110F]/95 backdrop-blur-md">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
                     {/* Kiri: Identitas Merek CIBO */}
                     <div className="flex items-center gap-8">
                         <Link
                             href={route('film.index')}
-                            className="inline-flex items-center gap-2.5 group shrink-0"
+                            className="inline-flex items-center gap-3 group shrink-0"
                         >
-                            <span className="inline-flex items-center justify-center w-8 h-8 bg-[#1C1815] border border-[#E5C185]/35 group-hover:border-[#E5C185] transition-colors">
+                            <span className="inline-flex items-center justify-center w-9 h-9 bg-[#1C1815] border border-[#E5C185]/40 group-hover:border-[#E5C185] transition-colors">
                                 <svg
                                     className="w-4 h-4 text-[#E5C185]"
                                     viewBox="0 0 24 24"
@@ -68,11 +71,11 @@ export default function AppLayout({ children }) {
                                 </svg>
                             </span>
                             <div className="leading-none">
-                                <span className="text-sm font-bold tracking-[0.22em] text-[#F5F2EE] block">
+                                <span className="text-sm font-bold tracking-[0.24em] text-[#F5F2EE] block">
                                     CIBO
                                 </span>
-                                <span className="text-[9px] uppercase tracking-[0.2em] text-[#E5C185]/80">
-                                    CINEMA SYSTEM
+                                <span className="text-[9px] uppercase tracking-[0.2em] text-[#E5C185]/80 mt-0.5 block">
+                                    {isAdmin ? 'Admin Studio' : isKasir ? 'Loket Kasir' : 'Cinema Lounge'}
                                 </span>
                             </div>
                         </Link>
@@ -83,10 +86,10 @@ export default function AppLayout({ children }) {
                                 <Link
                                     key={item.label}
                                     href={item.href}
-                                    className={`px-3.5 py-2 text-xs font-medium tracking-wide transition-colors border-b-2 ${
+                                    className={`px-3.5 py-2 text-xs tracking-wide transition-colors border-b-2 ${
                                         item.aktif
                                             ? 'border-[#E5C185] text-[#E5C185] font-semibold'
-                                            : 'border-transparent text-stone-300 hover:text-[#F5F2EE] hover:border-stone-700'
+                                            : 'border-transparent text-stone-300 hover:text-[#F5F2EE] hover:border-stone-700 font-medium'
                                     }`}
                                 >
                                     {item.label}
@@ -95,12 +98,13 @@ export default function AppLayout({ children }) {
                         </nav>
                     </div>
 
-                    {/* Kanan: Aksi Cepat & Profil Pengguna */}
-                    <div className="hidden md:flex items-center gap-3">
+                    {/* Kanan: Aksi Cepat Berdasarkan Peran & Status Login */}
+                    <div className="hidden md:flex items-center gap-2.5">
+                        {/* Aksi Cepat Khusus Admin */}
                         {izin.kelolaFilm && (
                             <Link
                                 href={route('film.create')}
-                                className="inline-flex items-center gap-1 border border-[#E5C185]/45 hover:bg-[#E5C185] text-[#E5C185] hover:text-[#14110F] text-[11px] font-semibold px-3 py-1.5 transition-colors"
+                                className="inline-flex items-center gap-1.5 border border-[#E5C185]/45 hover:bg-[#E5C185] text-[#E5C185] hover:text-[#14110F] text-[11px] font-semibold px-3 py-1.5 transition-colors"
                             >
                                 <span>+</span>
                                 <span>Film</span>
@@ -110,20 +114,39 @@ export default function AppLayout({ children }) {
                         {izin.kelolaJadwal && (
                             <Link
                                 href={route('jadwal.create')}
-                                className="inline-flex items-center gap-1 border border-stone-700 hover:border-[#E5C185] text-stone-300 hover:text-[#E5C185] text-[11px] font-semibold px-3 py-1.5 transition-colors"
+                                className="inline-flex items-center gap-1.5 border border-stone-700 hover:border-[#E5C185] text-stone-300 hover:text-[#E5C185] text-[11px] font-semibold px-3 py-1.5 transition-colors"
                             >
                                 <span>+</span>
                                 <span>Jadwal</span>
                             </Link>
                         )}
 
+                        {/* Aksi Cepat Khusus Kasir (Loket) */}
+                        {isKasir && (
+                            <Link
+                                href={route('jadwal.index')}
+                                className="inline-flex items-center gap-1.5 bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F] text-[11px] font-semibold px-3.5 py-1.5 transition-colors"
+                            >
+                                <span>+</span>
+                                <span>Jual Tiket</span>
+                            </Link>
+                        )}
+
                         {user ? (
                             <div className="flex items-center gap-3 pl-3 ml-1 border-l border-stone-800">
-                                <div className="text-right leading-tight">
-                                    <p className="text-xs font-medium text-[#F5F2EE] max-w-[160px] truncate">
-                                        {user.name}
-                                    </p>
-                                    <span className="inline-block mt-0.5 text-[10px] font-bold uppercase tracking-widest text-[#E5C185]">
+                                <div className="flex items-center gap-2.5 bg-[#1C1815] border border-stone-800 px-3 py-1.5">
+                                    <div className="text-right leading-tight">
+                                        <p className="text-xs font-medium text-[#F5F2EE] max-w-[140px] truncate">
+                                            {user.name}
+                                        </p>
+                                    </div>
+                                    <span
+                                        className={`text-[9px] font-bold uppercase tracking-[0.16em] px-1.5 py-0.5 ${
+                                            isAdmin
+                                                ? 'bg-[#E5C185] text-[#14110F]'
+                                                : 'bg-stone-800 text-[#E5C185] border border-[#E5C185]/30'
+                                        }`}
+                                    >
                                         {user.peran}
                                     </span>
                                 </div>
@@ -131,22 +154,25 @@ export default function AppLayout({ children }) {
                                 <button
                                     type="button"
                                     onClick={handleLogout}
-                                    className="border border-stone-700 hover:border-red-400/60 hover:text-red-300 text-stone-300 text-xs font-medium px-3 py-1.5 transition-colors cursor-pointer"
+                                    className="border border-stone-800 hover:border-rose-400/50 hover:text-rose-300 text-stone-400 text-xs font-medium px-3 py-1.5 transition-colors cursor-pointer"
                                 >
                                     Keluar
                                 </button>
                             </div>
                         ) : (
-                            <div className="flex items-center gap-2 pl-2">
+                            <div className="flex items-center gap-2.5 pl-2">
+                                <span className="text-[11px] text-stone-500 hidden lg:inline mr-1">
+                                    Mode Pengunjung
+                                </span>
                                 <Link
                                     href={route('login')}
-                                    className="text-xs font-medium text-stone-300 hover:text-[#E5C185] px-3 py-1.5 transition-colors"
+                                    className="border border-stone-700 hover:border-[#E5C185]/60 text-stone-200 hover:text-[#E5C185] text-xs font-medium px-3.5 py-1.5 transition-colors"
                                 >
                                     Masuk
                                 </Link>
                                 <Link
                                     href={route('register')}
-                                    className="bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F] text-xs font-semibold px-3.5 py-1.5 transition-colors"
+                                    className="bg-[#E5C185] hover:bg-[#edd09e] text-[#14110F] text-xs font-semibold px-4 py-1.5 transition-colors"
                                 >
                                     Daftar
                                 </Link>
@@ -159,7 +185,7 @@ export default function AppLayout({ children }) {
                         type="button"
                         onClick={() => setMenuTerbuka((v) => !v)}
                         aria-label="Buka menu navigasi"
-                        className="md:hidden border border-stone-800 px-2.5 py-1.5 text-xs text-stone-300 hover:border-[#E5C185] cursor-pointer"
+                        className="md:hidden border border-stone-800 bg-[#1C1815] px-3 py-1.5 text-xs text-stone-200 hover:border-[#E5C185] cursor-pointer"
                     >
                         {menuTerbuka ? 'Tutup' : 'Menu'}
                     </button>
@@ -176,8 +202,8 @@ export default function AppLayout({ children }) {
                                     onClick={() => setMenuTerbuka(false)}
                                     className={`px-3 py-2 text-xs font-medium ${
                                         item.aktif
-                                            ? 'bg-[#E5C185]/15 text-[#E5C185] font-semibold'
-                                            : 'text-stone-300 hover:bg-stone-800/50'
+                                            ? 'bg-[#E5C185]/15 text-[#E5C185] font-semibold border-l-2 border-[#E5C185]'
+                                            : 'text-stone-300 hover:bg-stone-800/60'
                                     }`}
                                 >
                                     {item.label}
@@ -185,15 +211,47 @@ export default function AppLayout({ children }) {
                             ))}
                         </div>
 
+                        {(izin.kelolaFilm || izin.kelolaJadwal || isKasir) && (
+                            <div className="pt-2 border-t border-stone-800 flex flex-wrap gap-2">
+                                {izin.kelolaFilm && (
+                                    <Link
+                                        href={route('film.create')}
+                                        onClick={() => setMenuTerbuka(false)}
+                                        className="border border-[#E5C185]/45 text-[#E5C185] text-xs font-semibold px-3 py-1.5"
+                                    >
+                                        + Film
+                                    </Link>
+                                )}
+                                {izin.kelolaJadwal && (
+                                    <Link
+                                        href={route('jadwal.create')}
+                                        onClick={() => setMenuTerbuka(false)}
+                                        className="border border-stone-700 text-stone-300 text-xs font-semibold px-3 py-1.5"
+                                    >
+                                        + Jadwal
+                                    </Link>
+                                )}
+                                {isKasir && (
+                                    <Link
+                                        href={route('jadwal.index')}
+                                        onClick={() => setMenuTerbuka(false)}
+                                        className="bg-[#E5C185] text-[#14110F] text-xs font-semibold px-3 py-1.5"
+                                    >
+                                        + Jual Tiket
+                                    </Link>
+                                )}
+                            </div>
+                        )}
+
                         <div className="pt-3 border-t border-stone-800 flex flex-wrap items-center justify-between gap-2">
                             {user ? (
                                 <>
-                                    <div className="text-xs">
+                                    <div className="flex items-center gap-2 text-xs">
                                         <span className="text-[#F5F2EE] font-medium">
                                             {user.name}
-                                        </span>{' '}
-                                        <span className="text-[10px] uppercase font-bold text-[#E5C185]">
-                                            ({user.peran})
+                                        </span>
+                                        <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 bg-[#E5C185]/15 text-[#E5C185]">
+                                            {user.peran}
                                         </span>
                                     </div>
                                     <button
@@ -205,16 +263,16 @@ export default function AppLayout({ children }) {
                                     </button>
                                 </>
                             ) : (
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2 w-full">
                                     <Link
                                         href={route('login')}
-                                        className="border border-stone-700 text-stone-200 text-xs px-3.5 py-1.5"
+                                        className="flex-1 text-center border border-stone-700 text-stone-200 text-xs px-3.5 py-2"
                                     >
                                         Masuk
                                     </Link>
                                     <Link
                                         href={route('register')}
-                                        className="bg-[#E5C185] text-[#14110F] text-xs font-semibold px-3.5 py-1.5"
+                                        className="flex-1 text-center bg-[#E5C185] text-[#14110F] text-xs font-semibold px-3.5 py-2"
                                     >
                                         Daftar
                                     </Link>
@@ -232,10 +290,16 @@ export default function AppLayout({ children }) {
             </main>
 
             {/* Footer Ringkas */}
-            <footer className="border-t border-stone-800/70 py-6 mt-auto">
+            <footer className="border-t border-stone-800/80 bg-[#181412] py-6 mt-auto">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-3 text-[11px] text-stone-500">
-                    <span>CIBO â€” Cinema Booking System</span>
-                    <span>Panel Operasional Bioskop Lokal</span>
+                    <span>CIBO &mdash; Cinema Booking System</span>
+                    <span>
+                        {isAdmin
+                            ? 'Panel Manajemen Studio & Laporan'
+                            : isKasir
+                            ? 'Terminal Loket Pemesanan Tiket'
+                            : 'Katalog Film & Jadwal Tayang'}
+                    </span>
                 </div>
             </footer>
         </div>
