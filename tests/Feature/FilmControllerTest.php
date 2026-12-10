@@ -39,7 +39,14 @@ class FilmControllerTest extends TestCase
 
     public function test_halaman_show_film_disajikan_lewat_inertia_react(): void
     {
-        $film = Film::first();
+        $film = Film::create([
+            'judul' => 'Film Pengujian Inertia',
+            'genre' => 'Drama',
+            'durasi_menit' => 110,
+            'usia_rating' => '13+',
+            'sinopsis' => 'Sinopsis film untuk pengujian halaman Inertia.',
+            'status_tayang' => 'tayang',
+        ]);
 
         $response = $this->get(route('film.show', $film));
 
@@ -65,7 +72,14 @@ class FilmControllerTest extends TestCase
 
     public function test_halaman_edit_film_dapat_dibuka_oleh_admin(): void
     {
-        $film = Film::first();
+        $film = Film::create([
+            'judul' => 'Film Pengujian Inertia',
+            'genre' => 'Drama',
+            'durasi_menit' => 110,
+            'usia_rating' => '13+',
+            'sinopsis' => 'Sinopsis film untuk pengujian halaman Inertia.',
+            'status_tayang' => 'tayang',
+        ]);
 
         $response = $this->actingAs($this->admin)->get(route('film.edit', $film));
 
