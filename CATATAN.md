@@ -42,3 +42,4 @@ Modul data pertama (`Film`) telah sepenuhnya dialihkan ke antarmuka React 19 tan
 - **Standar Rute (Pertemuan 2):** Seluruh tautan dan pengiriman formulir di React menggunakan helper `route()` dari Ziggy tanpa alamat URL harfiah. Alasan teknis: menjaga rute tetap terpusat di `routes/web.php` tanpa perlu meneruskan URL satu per satu lewat props controller, sehingga perubahan URI tidak memutus navigasi React.
 - **Standar Peran (Pertemuan 7):** Peran tidak pernah dipilih klien. Pendaftaran publik selalu menghasilkan `kasir`; akun `admin` hanya dibuat lewat seeder.
 - **Tanpa Jalan Pintas Login:** Tidak ada rute masuk tanpa kata sandi. Demo memakai akun seeder (`admin@cibo.test`, `kasir@cibo.test`, kata sandi `password`) lewat formulir login.
+- **Pembatasan Percobaan Login:** Rute `POST /login` dilindungi middleware `throttle:5,1` (maksimal 5 percobaan per menit per IP, mengembalikan HTTP 429 jika terlampaui).

@@ -56,6 +56,23 @@ class AuthenticationFlowTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_percobaan_masuk_dibatasi_setelah_terlalu_banyak_gagal(): void
+    {
+        $email = 'throttle.' . uniqid() . '@cibo.test';
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/login', [
+                'email' => $email,
+                'password' => 'kata-sandi-salah',
+            ])->assertSessionHasErrors();
+        }
+
+        $this->post('/login', [
+            'email' => $email,
+            'password' => 'kata-sandi-salah',
+        ])->assertStatus(429);
+    }
+
     public function test_halaman_register_dapat_dibuka_oleh_tamu(): void
     {
         $response = $this->get(route('register'));

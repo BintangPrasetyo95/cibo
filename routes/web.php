@@ -16,7 +16,7 @@ Route::resource('jadwal', JadwalController::class);
 // Rute Autentikasi Tamu (Guest)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'tampilLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'prosesLogin']);
+    Route::post('/login', [AuthController::class, 'prosesLogin'])->middleware('throttle:5,1');
     Route::get('/register', [AuthController::class, 'tampilRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'prosesRegister']);
 });
