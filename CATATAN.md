@@ -43,3 +43,4 @@ Modul data pertama (`Film`) telah sepenuhnya dialihkan ke antarmuka React 19 tan
 - **Standar Peran (Pertemuan 7):** Peran tidak pernah dipilih klien. Pendaftaran publik selalu menghasilkan `kasir`; akun `admin` hanya dibuat lewat seeder.
 - **Tanpa Jalan Pintas Login:** Tidak ada rute masuk tanpa kata sandi. Demo memakai akun seeder (`admin@cibo.test`, `kasir@cibo.test`, kata sandi `password`) lewat formulir login.
 - **Pembatasan Percobaan Login:** Rute `POST /login` dilindungi middleware `throttle:5,1` (maksimal 5 percobaan per menit per IP, mengembalikan HTTP 429 jika terlampaui).
+- **Isolasi Pengujian:** `php artisan test` memakai database terpisah `cibo_test` (diatur di `phpunit.xml`) agar `RefreshDatabase` tidak menghapus data demo di database `cibo`.

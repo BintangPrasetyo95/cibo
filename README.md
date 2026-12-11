@@ -40,7 +40,7 @@ Pastikan **PHP >= 8.4** (dengan ekstensi `pdo_pgsql` dan `pgsql` aktif), **Compo
     cp .env.example .env
     php artisan key:generate
 
-4. Buat database PostgreSQL bernama `cibo` lalu sesuaikan `.env`:
+4. Buat dua database PostgreSQL kosong: `cibo` (aplikasi) dan `cibo_test` (khusus pengujian otomatis; diatur di `phpunit.xml`, tidak perlu masuk `.env`). Bisa lewat pgAdmin atau `psql -U postgres -c "CREATE DATABASE cibo_test;"`. Lalu sesuaikan `.env` untuk database `cibo`:
 
     DB_CONNECTION=pgsql
     DB_HOST=127.0.0.1
@@ -53,6 +53,8 @@ Pastikan **PHP >= 8.4** (dengan ekstensi `pdo_pgsql` dan `pgsql` aktif), **Compo
 
     php artisan migrate:fresh --seed
     php artisan test
+
+   Pengujian memakai database `cibo_test`, sehingga data contoh di `cibo` tidak ikut terhapus.
 
 6. Nyalakan server pengembangan (Laravel + Vite) lalu buka `http://127.0.0.1:8000`:
 
